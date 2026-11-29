@@ -62,13 +62,26 @@ If sandbox preferences are not enough, start Firefox with:
 export MOZ_DISABLE_CONTENT_SANDBOX=1
 export MOZ_DISABLE_GMP_SANDBOX=1
 export MOZ_DISABLE_RDD_SANDBOX=1
+export MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1
+export MOZ_DISABLE_UTILITY_SANDBOX=1
+export MOZ_SHM_NO_SEALS=1
 ```
 
-On Wayland, also set:
+Do not force `MOZ_ENABLE_WAYLAND` unless you are specifically testing that
+path. Leave it unset and let Firefox choose; forcing `0` breaks native Wayland
+and forcing `1` breaks XWayland-only setups.
 
-```bash
-export MOZ_ENABLE_WAYLAND=1
+## Current Trierarch PRoot profile
+
+The current Arch PRoot Hyprland profile applies the system-wide preference file
+at:
+
+```text
+/usr/lib/firefox/defaults/pref/trierarch-firefox.js
 ```
+
+It also exports the six sandbox variables above when the session starts. The
+profile does not set `MOZ_ENABLE_WAYLAND`, so Firefox follows its own default.
 
 ## Notes
 

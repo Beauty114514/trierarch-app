@@ -60,13 +60,25 @@ Firefox ESR 使用 `/usr/lib/firefox-esr/defaults/pref/`。
 export MOZ_DISABLE_CONTENT_SANDBOX=1
 export MOZ_DISABLE_GMP_SANDBOX=1
 export MOZ_DISABLE_RDD_SANDBOX=1
+export MOZ_DISABLE_SOCKET_PROCESS_SANDBOX=1
+export MOZ_DISABLE_UTILITY_SANDBOX=1
+export MOZ_SHM_NO_SEALS=1
 ```
 
-Wayland 会话下再加：
+不要强制设置 `MOZ_ENABLE_WAYLAND`，除非你明确在测试对应路径。保持未设置，让
+Firefox 自己选择；强制 `0` 会破坏原生 Wayland，强制 `1` 会破坏只能走 XWayland
+的环境。
 
-```bash
-export MOZ_ENABLE_WAYLAND=1
+## Trierarch 当前 PRoot profile
+
+当前 Arch PRoot Hyprland profile 使用系统级 pref：
+
+```text
+/usr/lib/firefox/defaults/pref/trierarch-firefox.js
 ```
+
+会话启动时同时导出上面的六个沙箱变量。profile 不设置
+`MOZ_ENABLE_WAYLAND`，由 Firefox 自己选择协议。
 
 ## 说明
 
