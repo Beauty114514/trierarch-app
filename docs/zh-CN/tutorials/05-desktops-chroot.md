@@ -36,6 +36,7 @@ argv = ["env", "DISABLE_RTKIT=1", "dbus-run-session", "--", "startplasma-wayland
 使用样例 profile：
 
 - [`kali-chroot-plasma-wayland-adreno.toml`](../../profiles/kali-chroot-plasma-wayland-adreno.toml)
+- [`arch-chroot-plasma-wayland-adreno.toml`](../../profiles/arch-chroot-plasma-wayland-adreno.toml)
 
 首次进入 Plasma 后，在 **系统设置 → 键盘 → 虚拟键盘** 中选中
 **Trierarch Wayland Input Method**。不选的话软键盘只能输入英文按键，
@@ -51,6 +52,13 @@ pacman -Q aquamarine hyprland
 ```
 
 旧版 Aquamarine 可能退回 headless 输出。只有发行版包落后于所需修复时才需要重建。
+
+使用样例 profile：
+
+- [`arch-chroot-hyprland-wayland-adreno.toml`](../../profiles/arch-chroot-hyprland-wayland-adreno.toml)
+
+chroot 会话以 root 运行，因此 `start-hyprland` 必须加
+`--i-am-really-stupid`，否则 Hyprland 会拒绝启动。
 
 ## XFCE
 

@@ -37,6 +37,7 @@ The `DISABLE_RTKIT=1` setting avoids the realtime-portal black screen described 
 Use the sample profile:
 
 - [`kali-chroot-plasma-wayland-adreno.toml`](../../profiles/kali-chroot-plasma-wayland-adreno.toml)
+- [`arch-chroot-plasma-wayland-adreno.toml`](../../profiles/arch-chroot-plasma-wayland-adreno.toml)
 
 After the first Plasma start, select **Trierarch Wayland Input Method** in
 **System Settings → Keyboard → Virtual Keyboard**. Without it the soft keyboard
