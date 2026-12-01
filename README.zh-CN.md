@@ -23,6 +23,8 @@ X11 和 Wayland 桌面，并通过 PRoot、chroot、DroidSpaces 三种方式运�
 5. [桌面](docs/zh-CN/tutorials/05-desktops.md)
 6. [运行和选择样例](docs/zh-CN/tutorials/06-run.md)
 
+可选起点：[预制 Arch rootfs](docs/zh-CN/prebuilt-rootfs.md)。
+
 参考：[文档索引](docs/zh-CN/README.md) ·
 [兼容性矩阵](docs/zh-CN/matrices.md) ·
 [English documentation](docs/en/README.md)。
@@ -78,8 +80,9 @@ PRoot + Hyprland，折叠屏手机：
 | **chroot** | 需要 | 设备上的完整 rootfs，带会话 supervisor，App 消失时收尾 |
 | **PRoot** | 不需要 | 不需要 root 的 Linux 用户空间，放在 App 私有存储里 |
 
-Trierarch 只提供外壳，不提供发行版。rootfs 或 DroidSpaces 容器由你准备；
-Trierarch 负责启动、显示和管理它的生命周期。
+Trierarch 只提供外壳，不提供发行版。你可以自带 rootfs 或 DroidSpaces
+容器，也可以从可选的预制 Arch rootfs 开始；Trierarch 负责启动、显示和管理
+它的生命周期。
 
 ## 运行环境范围与扩展
 

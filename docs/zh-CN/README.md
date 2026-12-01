@@ -18,6 +18,10 @@
    - [DroidSpaces](tutorials/05-desktops-droidspaces.md)
 6. [运行和选择样例](tutorials/06-run.md)
 
+## 可选预制 rootfs
+
+- [预制 Arch rootfs](prebuilt-rootfs.md)
+
 
 ## 参考
 

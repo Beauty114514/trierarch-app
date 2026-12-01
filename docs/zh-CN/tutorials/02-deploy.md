@@ -4,10 +4,13 @@
 
 先部署运行环境，再创建 profile。三种运行环境不是同一套安装流程。
 
+如果三种运行环境都想用一个经过测试的起点，可以使用
+[可选的预制 Arch rootfs](../prebuilt-rootfs.md)。
+
 ## PRoot — 下载并导入 Arch rootfs
 
-Trierarch 不内置 Linux rootfs。从 Linux Containers 镜像站下载 Arch Linux
-`arm64` rootfs：
+Trierarch 的 APK 不内置 Linux rootfs。可以从 Linux Containers 镜像站下载
+Arch Linux `arm64` rootfs：
 
 - [Linux Containers images](https://images.linuxcontainers.org/)
 - [Arch Linux, current, arm64, default](https://images.linuxcontainers.org/images/archlinux/current/arm64/default/)

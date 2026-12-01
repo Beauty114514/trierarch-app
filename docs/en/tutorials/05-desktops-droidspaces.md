@@ -5,6 +5,8 @@ English | [中文](../../zh-CN/tutorials/05-desktops-droidspaces.md)
 DroidSpaces starts an existing container, so the desktop is installed inside that
 container rather than in the app's rootfs.
 
+Optional starting point: [Prebuilt rootfs](../prebuilt-rootfs.md).
+
 Start the container and install the desktop:
 
 ```sh

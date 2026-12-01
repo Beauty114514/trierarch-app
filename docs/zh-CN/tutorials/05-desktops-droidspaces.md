@@ -4,6 +4,8 @@
 
 DroidSpaces 启动已存在的容器，所以桌面安装在容器内，而不是 App 的 rootfs 中。
 
+可选起点：[预制 rootfs](../prebuilt-rootfs.md)。
+
 启动容器并安装桌面：
 
 ```sh

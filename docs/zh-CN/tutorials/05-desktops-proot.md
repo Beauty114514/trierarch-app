@@ -16,6 +16,8 @@ PRoot Plasma Wayland 和 Hyprland 里，OpenGL 走 **Zink**，Zink 再走
 **Turnip**。Plasma 还需要 KWin compatibility library；Hyprland 使用
 aquamarine-compat library。
 
+可选起点：[预制 rootfs](../prebuilt-rootfs.md)。
+
 ## 公共准备：Mesa 26 + Turnip
 
 所有需要 GPU 加速的 PRoot 桌面都使用这个资产：

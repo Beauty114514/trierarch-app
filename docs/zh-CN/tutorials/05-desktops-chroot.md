@@ -5,6 +5,8 @@
 chroot 可以使用真实 DRM/KGSL，因此 GPU 桌面不需要 PRoot 的 compatibility
 library。
 
+可选起点：[预制 rootfs](../prebuilt-rootfs.md)。
+
 在 chroot rootfs 内安装桌面：
 
 ```sh

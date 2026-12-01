@@ -268,7 +268,8 @@ input problem; see [compatibility](matrices.md) and
 ## 6. Design boundaries
 
 - Trierarch does not bundle the guest distribution. The user provides a rootfs
-  or a DroidSpaces container.
+  or a DroidSpaces container, or starts from the optional
+  [prebuilt Arch rootfs](prebuilt-rootfs.md).
 - The Android app and the host native processes do not relicense upstream
   components. See [the product README](../../README.md#built-on-other-projects)
   and `UPSTREAM.md` files.

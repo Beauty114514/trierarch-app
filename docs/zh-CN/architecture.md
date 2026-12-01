@@ -243,7 +243,8 @@ buffer，但没有向 host 暴露可用的 acquire fence。这是同步限制，
 
 ## 6. 设计边界
 
-- Trierarch 不打包 guest 发行版；rootfs 或 DroidSpaces 容器由用户提供；
+- Trierarch 不打包 guest 发行版；rootfs 或 DroidSpaces 容器由用户提供，
+  也可以使用可选的[预制 Arch rootfs](prebuilt-rootfs.md)；
 - Android App 和 host native 进程不会重新授权上游组件；见
   [产品 README](../../README.zh-CN.md#上游项目与版权) 和各包 `UPSTREAM.md`；
 - PRoot 是独立可执行文件，不链接进 App；
@@ -271,6 +272,6 @@ buffer，但没有向 host 暴露可用的 acquire fence。这是同步限制，
 - Venus 和部分 dmabuf 直通路径仍带实验性质；已验证的 PRoot Hyprland 路径使用 `libaquamarine-compat.so`；
 - 不同 GPU、Android 版本和发行版组合的兼容性不同；
 - 没有“一键安装所有发行版”的通用镜像，需要自己准备 rootfs 或 DroidSpaces
-  容器。
+  容器，或者使用可选的[预制 Arch rootfs](prebuilt-rootfs.md)。
 
 ---

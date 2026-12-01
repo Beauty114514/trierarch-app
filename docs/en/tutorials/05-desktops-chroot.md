@@ -5,6 +5,8 @@ English | [中文](../../zh-CN/tutorials/05-desktops-chroot.md)
 A chroot has real DRM/KGSL access, so GPU desktops do not need the PRoot
 compatibility library.
 
+Optional starting point: [Prebuilt rootfs](../prebuilt-rootfs.md).
+
 Install the desktop inside the chroot rootfs:
 
 ```sh

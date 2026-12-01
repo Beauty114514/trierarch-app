@@ -11,6 +11,8 @@
 - [5B — chroot 桌面](05-desktops-chroot.md)
 - [5C — DroidSpaces 桌面](05-desktops-droidspaces.md)
 
+如果还没有桌面 rootfs，可以使用[预制 Arch rootfs](../prebuilt-rootfs.md)。
+
 这些教程使用的图形资产见[第四章](04-hardware-acceleration.md)。已验证组合见
 [兼容性矩阵](../matrices.md)。
 

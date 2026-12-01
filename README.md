@@ -24,6 +24,8 @@ New to Trierarch? Read the tutorial in order:
 5. [Desktops](docs/en/tutorials/05-desktops.md)
 6. [Run and choose a sample](docs/en/tutorials/06-run.md)
 
+Optional starting point: [prebuilt Arch rootfs](docs/en/prebuilt-rootfs.md).
+
 Reference: [Documentation index](docs/en/README.md) ·
 [Compatibility matrix](docs/en/matrices.md) ·
 [中文文档](docs/zh-CN/README.md).
@@ -85,9 +87,9 @@ PRoot + Hyprland on a foldable phone:
 | **chroot** | Yes | A full rootfs on the device, with a session supervisor that cleans up after the app |
 | **PRoot** | No | A Linux userspace without root, kept inside the app's private storage |
 
-Trierarch is the shell, not the distribution. You provide a rootfs or a
-DroidSpaces container; Trierarch starts it, displays it, and manages its
-lifetime.
+Trierarch is the shell, not the distribution. Bring your own rootfs or
+DroidSpaces container, or start from the optional prebuilt Arch rootfs;
+Trierarch starts it, displays it, and manages its lifetime.
 
 ## Runtime scope and extensibility
 

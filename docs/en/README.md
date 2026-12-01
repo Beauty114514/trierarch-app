@@ -19,6 +19,10 @@ profile fields, GPU assets, desktops, and finally running a sample.
    - [DroidSpaces](tutorials/05-desktops-droidspaces.md)
 6. [Run and choose a sample](tutorials/06-run.md)
 
+## Optional prebuilt rootfs
+
+- [Prebuilt Arch rootfs](prebuilt-rootfs.md)
+
 
 ## Reference
 

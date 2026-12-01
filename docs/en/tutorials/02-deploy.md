@@ -5,10 +5,13 @@ English | [中文](../../zh-CN/tutorials/02-deploy.md)
 Deploy the runtime before creating a profile. The three runtimes do not share one
 installation procedure.
 
+If you want a tested starting point for any of the three runtimes, use the
+[optional prebuilt Arch rootfs](../prebuilt-rootfs.md).
+
 ## PRoot — download and import an Arch rootfs
 
-Trierarch does not bundle a Linux rootfs. Download an Arch Linux `arm64` rootfs
-from the Linux Containers image server:
+Trierarch does not include a Linux rootfs in the APK. Download an Arch Linux
+`arm64` rootfs from the Linux Containers image server:
 
 - [Linux Containers images](https://images.linuxcontainers.org/)
 - [Arch Linux, current, arm64, default](https://images.linuxcontainers.org/images/archlinux/current/arm64/default/)

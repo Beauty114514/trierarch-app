@@ -11,6 +11,9 @@ bundle KDE, Hyprland, XFCE, or their drivers.
 - [5B — Desktops on chroot](05-desktops-chroot.md)
 - [5C — Desktops on DroidSpaces](05-desktops-droidspaces.md)
 
+If you do not have a desktop rootfs yet, start from the
+[prebuilt Arch rootfs](../prebuilt-rootfs.md).
+
 The graphics assets used by these tutorials are in
 [Chapter 4](04-hardware-acceleration.md). Tested combinations are in the
 [compatibility matrix](../matrices.md).

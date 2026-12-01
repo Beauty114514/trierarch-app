@@ -16,6 +16,8 @@ For PRoot Plasma Wayland and Hyprland, OpenGL runs through **Zink**, and Zink
 runs on **Turnip**. Plasma additionally needs the KWin compatibility library;
 Hyprland uses the aquamarine-compat library.
 
+Optional starting point: [Prebuilt rootfs](../prebuilt-rootfs.md).
+
 ## Common prerequisites: Mesa 26 + Turnip
 
 Use this release asset for every accelerated PRoot desktop:
