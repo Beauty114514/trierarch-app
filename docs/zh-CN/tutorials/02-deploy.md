@@ -35,7 +35,7 @@ curl -fL -o arch-rootfs.tar.xz "<rootfs.tar.xz 下载地址>"
 然后在同一目录导入：
 
 ```sh
-trierarch --import ~/arch-rootfs.tar.xz --name arch
+trierarch import ~/arch-rootfs.tar.xz --name arch
 ```
 
 命令会输出安装路径，记录下来填进 profile：
@@ -45,12 +45,12 @@ trierarch --import ~/arch-rootfs.tar.xz --name arch
 ```
 
 如果归档已经在电脑上，先在 App 内用 `curl` 下载，或通过 App 自己的导入入口处理；
-不要把 `/sdcard/Download/...` 直接传给 `--import`。
+不要把 `/sdcard/Download/...` 直接传给 `import`。
 
 删除已导入环境：
 
 ```sh
-trierarch --remove arch
+trierarch remove arch
 ```
 
 PRoot 部署完成，不需要 root、chroot 或 DroidSpaces。

@@ -5,9 +5,9 @@ English | [中文](../../zh-CN/tutorials/03-profile-fields.md)
 Every profile is a TOML file. Create it with the CLI and edit it before starting:
 
 ```sh
-trierarch --create arch-demo
-trierarch --config arch-demo
-trierarch --status arch-demo
+trierarch create arch-demo
+trierarch config arch-demo
+trierarch status arch-demo
 ```
 
 The file lives at:

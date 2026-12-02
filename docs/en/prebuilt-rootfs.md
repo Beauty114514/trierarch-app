@@ -43,7 +43,7 @@ prevent the importer from reading `/sdcard/Download` directly.
 ```sh
 cd ~
 curl -fL -o trierarch-rootfs.tar.xz "<release asset URL>"
-trierarch --import ~/trierarch-rootfs.tar.xz --name arch
+trierarch import ~/trierarch-rootfs.tar.xz --name arch
 ```
 
 Then use the PRoot sample profiles:

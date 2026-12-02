@@ -9,9 +9,9 @@ it.
 ## Create and edit
 
 ```sh
-trierarch --create arch-demo
-trierarch --config arch-demo
-trierarch --status arch-demo
+trierarch create arch-demo
+trierarch config arch-demo
+trierarch status arch-demo
 ```
 
 Fill in the fields from [Chapter 3](03-profile-fields.md). The profile path is:
@@ -25,13 +25,13 @@ If `$EDITOR` is unavailable, edit that file directly.
 ## Run
 
 ```sh
-trierarch --run arch-demo
+trierarch run arch-demo
 ```
 
 Then:
 
 ```sh
-trierarch --status arch-demo
+trierarch status arch-demo
 ```
 
 Open the terminal, X11, or Wayland surface in Trierarch. A desktop session may
@@ -40,13 +40,13 @@ take longer on first start.
 Stop it with:
 
 ```sh
-trierarch --stop arch-demo
+trierarch stop arch-demo
 ```
 
 Bring a running session back on screen without restarting it:
 
 ```sh
-trierarch --open arch-demo
+trierarch open arch-demo
 ```
 
 To apply profile edits, stop it and run it again.

@@ -42,7 +42,7 @@ sha256sum -c SHA256SUMS
 ```sh
 cd ~
 curl -fL -o trierarch-rootfs.tar.xz "<release asset URL>"
-trierarch --import ~/trierarch-rootfs.tar.xz --name arch
+trierarch import ~/trierarch-rootfs.tar.xz --name arch
 ```
 
 然后使用 PRoot 样例：

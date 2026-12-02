@@ -5,9 +5,9 @@
 每个 profile 都是 TOML 文件。先通过 CLI 创建，再编辑并启动：
 
 ```sh
-trierarch --create arch-demo
-trierarch --config arch-demo
-trierarch --status arch-demo
+trierarch create arch-demo
+trierarch config arch-demo
+trierarch status arch-demo
 ```
 
 文件位置：
