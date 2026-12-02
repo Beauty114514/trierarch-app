@@ -77,7 +77,7 @@ Phone screenshots from the current build, landscape:
 
 PRoot + Hyprland on a foldable phone:
 
-![Arch Linux Hyprland under PRoot on Trierarch](docs/assets/screenshots/arch-proot-hyprland-foldable-phone.jpg)
+![Arch Linux Hyprland under PRoot on Trierarch](docs/assets/screenshots/arch-proot-hyprland-foldable-phone.png)
 
 ## What you can run
 
