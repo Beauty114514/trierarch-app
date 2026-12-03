@@ -39,7 +39,7 @@ curl -fL -o arch-rootfs.tar.xz "<rootfs.tar.xz download URL>"
 Then import it from the same directory:
 
 ```sh
-trierarch --import ~/arch-rootfs.tar.xz --name arch
+trierarch import ~/arch-rootfs.tar.xz --name arch
 ```
 
 The command prints the installed path. Record it for the profile:
@@ -50,12 +50,12 @@ The command prints the installed path. Record it for the profile:
 
 If the archive is already on your computer, download it again from inside the
 app with `curl`, or use the app's own import flow. Do not pass
-`/sdcard/Download/...` to `--import`.
+`/sdcard/Download/...` to `import`.
 
 Remove an imported environment with:
 
 ```sh
-trierarch --remove arch
+trierarch remove arch
 ```
 
 PRoot is now deployed. It does not need root, chroot, or DroidSpaces.

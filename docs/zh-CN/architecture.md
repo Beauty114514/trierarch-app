@@ -79,9 +79,9 @@ Profile 是 `files/config/profiles/` 下的 TOML 文件。`RuntimeController` �
 `RuntimeControlServer` 把同样的操作暴露给内置 `trierarch` CLI：
 
 ```text
-trierarch --run ID
-trierarch --stop [ID]
-trierarch --status [ID]
+trierarch run ID
+trierarch stop [ID]
+trierarch status [ID]
 ```
 
 Controller 会记录哪些会话正在运行，以及 DroidSpaces 容器是 Trierarch 启动的还是

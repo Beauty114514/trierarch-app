@@ -85,9 +85,9 @@ starts a `NativePtySession`.
 `trierarch` CLI:
 
 ```text
-trierarch --run ID
-trierarch --stop [ID]
-trierarch --status [ID]
+trierarch run ID
+trierarch stop [ID]
+trierarch status [ID]
 ```
 
 The controller tracks which sessions are running and whether a DroidSpaces

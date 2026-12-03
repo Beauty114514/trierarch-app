@@ -36,13 +36,21 @@ sha256sum -c SHA256SUMS
 
 ## PRoot
 
-在 Trierarch shell 里下载。Android 的 Scoped Storage 可能让 importer 无法直接
+使用官方预制归档时，最短的路径是：
+
+```sh
+trierarch setup --runtime proot
+```
+
+它会下载并校验归档，导入为 `trierarch-arch`，然后创建 PRoot Hyprland 和 Plasma profile。
+
+如果要手动导入其他归档，再在 Trierarch shell 里下载。Android 的 Scoped Storage 可能让 importer 无法直接
 读取 `/sdcard/Download`。
 
 ```sh
 cd ~
 curl -fL -o trierarch-rootfs.tar.xz "<release asset URL>"
-trierarch --import ~/trierarch-rootfs.tar.xz --name arch
+trierarch import ~/trierarch-rootfs.tar.xz --name arch
 ```
 
 然后使用 PRoot 样例：
@@ -70,7 +78,13 @@ tar -xJf Trierarch-rootfs-archlinuxarm-aarch64-*.tar.xz \
 chown -R 0:0 /data/local/nhsystem/arch
 ```
 
-使用 chroot 样例：
+也可以让 setup 以 root 自动完成：
+
+```sh
+trierarch setup --runtime chroot
+```
+
+它会把同一份官方 rootfs 解压到 `rootfs/chroot-arch` 并创建 chroot profile。使用 chroot 样例：
 
 - [Plasma](../profiles/arch-chroot-plasma-wayland-adreno.toml)
 - [Hyprland](../profiles/arch-chroot-hyprland-wayland-adreno.toml)
@@ -79,8 +93,13 @@ chroot 以 root 运行，Hyprland 样例已经带上 `--i-am-really-stupid`。
 
 ## DroidSpaces
 
-通过 DroidSpaces App 导入 `.tar.xz`，或把容器指向解压后的 rootfs。使用
-DroidSpaces 样例：
+通过 DroidSpaces App 导入 `.tar.xz`，或者以 root 让 setup 自动创建容器：
+
+```sh
+trierarch setup --runtime droidspaces
+```
+
+然后使用 DroidSpaces 样例：
 
 - [Plasma](../profiles/arch-droidspaces-plasma-wayland-adreno.toml)
 - [Hyprland](../profiles/arch-droidspaces-hyprland-wayland-adreno.toml)

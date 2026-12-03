@@ -8,9 +8,9 @@
 ## 创建和编辑
 
 ```sh
-trierarch --create arch-demo
-trierarch --config arch-demo
-trierarch --status arch-demo
+trierarch create arch-demo
+trierarch config arch-demo
+trierarch status arch-demo
 ```
 
 按[第三章](03-profile-fields.md)填写字段。profile 路径：
@@ -24,13 +24,13 @@ trierarch --status arch-demo
 ## 运行
 
 ```sh
-trierarch --run arch-demo
+trierarch run arch-demo
 ```
 
 然后：
 
 ```sh
-trierarch --status arch-demo
+trierarch status arch-demo
 ```
 
 在 Trierarch 中打开终端、X11 或 Wayland surface。桌面第一次启动可能较慢。
@@ -38,16 +38,16 @@ trierarch --status arch-demo
 停止：
 
 ```sh
-trierarch --stop arch-demo
+trierarch stop arch-demo
 ```
 
 回到已经运行的会话（不重启）：
 
 ```sh
-trierarch --open arch-demo
+trierarch open arch-demo
 ```
 
-修改 profile 后要生效，先 `--stop` 再 `--run`。
+修改 profile 后要生效，先 `stop` 再 `run`。
 
 ## 样例 profile
 
