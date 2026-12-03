@@ -391,8 +391,8 @@ android {
         applicationId = "app.trierarch"
         minSdk = 24
         targetSdk = 28
-        versionCode = 11
-        versionName = "0.6.0"
+        versionCode = 12
+        versionName = "0.6.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
