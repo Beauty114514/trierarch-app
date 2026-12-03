@@ -9,6 +9,7 @@ TOML files, but you normally create and edit them through the CLI.
 
 ```sh
 trierarch --help                # show usage
+trierarch setup                  # install the prebuilt rootfs
 trierarch list                 # list profiles
 trierarch status [ID]           # show runtime/profile state
 trierarch create ID             # create a profile template

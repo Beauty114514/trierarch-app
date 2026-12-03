@@ -37,7 +37,15 @@ sha256sum -c SHA256SUMS
 
 ## PRoot
 
-Download the archive inside the Trierarch shell. Android scoped storage can
+For the official prebuilt archive, the shortest path is:
+
+```sh
+trierarch setup --runtime proot
+```
+
+It downloads and verifies the archive, imports it as `trierarch-arch`, and creates the PRoot Hyprland and Plasma profiles.
+
+To import a different archive manually, download it inside the Trierarch shell. Android scoped storage can
 prevent the importer from reading `/sdcard/Download` directly.
 
 ```sh
@@ -72,7 +80,13 @@ tar -xJf Trierarch-rootfs-archlinuxarm-aarch64-*.tar.xz \
 chown -R 0:0 /data/local/nhsystem/arch
 ```
 
-Use the chroot samples:
+Or let setup do it as root:
+
+```sh
+trierarch setup --runtime chroot
+```
+
+This extracts the same official rootfs under `rootfs/chroot-arch` and creates the chroot profiles. Use the chroot samples:
 
 - [Plasma](../profiles/arch-chroot-plasma-wayland-adreno.toml)
 - [Hyprland](../profiles/arch-chroot-hyprland-wayland-adreno.toml)
@@ -82,8 +96,14 @@ chroot runs as root. The Hyprland sample includes
 
 ## DroidSpaces
 
-Import the `.tar.xz` through the DroidSpaces app, or point a container at the
-extracted rootfs. Use the DroidSpaces samples:
+Import the `.tar.xz` through the DroidSpaces app, or let setup create a
+container from the official archive as root:
+
+```sh
+trierarch setup --runtime droidspaces
+```
+
+Then use the DroidSpaces samples:
 
 - [Plasma](../profiles/arch-droidspaces-plasma-wayland-adreno.toml)
 - [Hyprland](../profiles/arch-droidspaces-hyprland-wayland-adreno.toml)

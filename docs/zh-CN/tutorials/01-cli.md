@@ -9,6 +9,7 @@ Trierarch 通过内置 shell 中的 `trierarch` 命令控制。Profile 是 TOML 
 
 ```sh
 trierarch --help                # 查看用法
+trierarch setup                  # 安装预制 rootfs
 trierarch list                 # 列出 profile
 trierarch status [ID]           # 查看运行状态
 trierarch create ID             # 创建 profile 模板
