@@ -5,8 +5,26 @@ English | [中文](../../zh-CN/tutorials/02-deploy.md)
 Deploy the runtime before creating a profile. The three runtimes do not share one
 installation procedure.
 
-If you want a tested starting point for any of the three runtimes, use the
-[optional prebuilt Arch rootfs](../prebuilt-rootfs.md).
+## Quick setup
+
+If you do not want to prepare a rootfs yourself, install the official prebuilt
+Arch rootfs for one runtime:
+
+```sh
+trierarch setup --runtime proot
+trierarch setup --runtime chroot
+trierarch setup --runtime droidspaces
+```
+
+`setup` downloads and verifies the archive, deploys it, and creates both the
+Hyprland and Plasma profiles. PRoot does not need root; chroot and DroidSpaces
+do.
+
+See the [prebuilt rootfs guide](../prebuilt-rootfs.md) for details.
+
+## Manual setup
+
+The rest of this chapter prepares a rootfs and runtime by hand.
 
 ## PRoot — download and import an Arch rootfs
 

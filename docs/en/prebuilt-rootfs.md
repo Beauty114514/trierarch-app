@@ -7,8 +7,8 @@ Arch Linux ARM rootfs is a tested starting point for PRoot, chroot and
 DroidSpaces, so you do not have to assemble Arch, Mesa, KWin and a desktop stack
 from scratch.
 
-It is still a starting point, not a one-click installation. Runtime and display
-settings depend on the device.
+The quickest path is `trierarch setup`. Runtime and display settings still
+depend on the device, and chroot / DroidSpaces require root.
 
 ## What it contains
 

@@ -6,7 +6,8 @@ Trierarch 的 APK 不内置 Linux rootfs。可选的预制 Arch Linux ARM rootfs
 经过测试的起点，支持 PRoot、chroot 和 DroidSpaces，省去自己准备 Arch、Mesa、
 KWin 和桌面环境的过程。
 
-它仍然只是起点，不是一键安装；运行时和显示配置仍要按设备调整。
+最快的路径是 `trierarch setup`；运行时和显示配置仍要按设备调整，
+chroot / DroidSpaces 还需要 root。
 
 ## 包含内容
 

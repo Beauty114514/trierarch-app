@@ -12,22 +12,40 @@ X11 和 Wayland 桌面，并通过 PRoot、chroot、DroidSpaces 三种方式运�
 设备上；Trierarch 负责显示、输入、音频、GPU 路径和会话生命周期这些容易出问题
 的部分。
 
-## 从这里开始
+## 开始使用
 
-第一次使用 Trierarch？按顺序阅读教程：
+### 一键配置
 
-1. [Trierarch CLI](docs/zh-CN/tutorials/01-cli.md)
-2. [部署运行环境](docs/zh-CN/tutorials/02-deploy.md)
-3. [Profile 字段](docs/zh-CN/tutorials/03-profile-fields.md)
-4. [硬件加速资产](docs/zh-CN/tutorials/04-hardware-acceleration.md)
-5. [桌面](docs/zh-CN/tutorials/05-desktops.md)
-6. [运行和选择样例](docs/zh-CN/tutorials/06-run.md)
+不想自己准备 rootfs、Mesa、KWin 和 profile，可以直接使用官方预制的 Arch rootfs：
 
-可选起点：[预制 Arch rootfs](docs/zh-CN/prebuilt-rootfs.md)。
+```sh
+trierarch setup
+```
+
+它会自动下载、校验并部署 rootfs，然后生成 Hyprland 和 Plasma 两个 profile。
+
+- 不需要 root：PRoot
+- 需要 root：chroot、DroidSpaces
+
+```sh
+trierarch setup --runtime proot
+trierarch setup --runtime chroot
+trierarch setup --runtime droidspaces
+```
+
+### 手动配置
+
+如果你想自己选择发行版、rootfs、桌面环境，或者想从头配置，可以从部署教程开始：
+
+1. [部署运行环境](docs/zh-CN/tutorials/02-deploy.md)
+2. [Profile 字段](docs/zh-CN/tutorials/03-profile-fields.md)
+3. [硬件加速资产](docs/zh-CN/tutorials/04-hardware-acceleration.md)
+4. [桌面](docs/zh-CN/tutorials/05-desktops.md)
+5. [运行和选择样例](docs/zh-CN/tutorials/06-run.md)
 
 参考：[文档索引](docs/zh-CN/README.md) ·
 [兼容性矩阵](docs/zh-CN/matrices.md) ·
-[English documentation](docs/en/README.md)。
+[English documentation](docs/en/README.md).
 
 ---
 

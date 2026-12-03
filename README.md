@@ -13,18 +13,39 @@ runs on the device you are already holding, and Trierarch handles the parts
 that normally make that experience painful: display surfaces, input, audio,
 GPU paths, and session cleanup.
 
-## Start here
+## Getting started
 
-New to Trierarch? Read the tutorial in order:
+### Quick setup
 
-1. [Trierarch CLI](docs/en/tutorials/01-cli.md)
-2. [Deploy a runtime](docs/en/tutorials/02-deploy.md)
-3. [Profile fields](docs/en/tutorials/03-profile-fields.md)
-4. [Hardware acceleration](docs/en/tutorials/04-hardware-acceleration.md)
-5. [Desktops](docs/en/tutorials/05-desktops.md)
-6. [Run and choose a sample](docs/en/tutorials/06-run.md)
+If you do not want to assemble the rootfs, Mesa, KWin and profiles yourself,
+start from the official prebuilt Arch rootfs:
 
-Optional starting point: [prebuilt Arch rootfs](docs/en/prebuilt-rootfs.md).
+```sh
+trierarch setup
+```
+
+It downloads, verifies and deploys the rootfs, then creates both the Hyprland
+and Plasma profiles.
+
+- No root: PRoot
+- Root required: chroot, DroidSpaces
+
+```sh
+trierarch setup --runtime proot
+trierarch setup --runtime chroot
+trierarch setup --runtime droidspaces
+```
+
+### Manual setup
+
+If you want to choose your own distro, rootfs, desktop environment, or build
+everything from scratch, start with the deployment tutorial:
+
+1. [Deploy a runtime](docs/en/tutorials/02-deploy.md)
+2. [Profile fields](docs/en/tutorials/03-profile-fields.md)
+3. [Hardware acceleration](docs/en/tutorials/04-hardware-acceleration.md)
+4. [Desktops](docs/en/tutorials/05-desktops.md)
+5. [Run and choose a sample](docs/en/tutorials/06-run.md)
 
 Reference: [Documentation index](docs/en/README.md) ·
 [Compatibility matrix](docs/en/matrices.md) ·

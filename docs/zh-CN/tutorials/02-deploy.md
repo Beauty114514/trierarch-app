@@ -4,8 +4,24 @@
 
 先部署运行环境，再创建 profile。三种运行环境不是同一套安装流程。
 
-如果三种运行环境都想用一个经过测试的起点，可以使用
-[可选的预制 Arch rootfs](../prebuilt-rootfs.md)。
+## 一键配置
+
+如果不想自己准备 rootfs，可以直接安装官方预制 Arch rootfs：
+
+```sh
+trierarch setup --runtime proot
+trierarch setup --runtime chroot
+trierarch setup --runtime droidspaces
+```
+
+`setup` 会下载并校验归档、完成部署，并自动生成 Hyprland 和 Plasma 两个
+profile。PRoot 不需要 root；chroot 和 DroidSpaces 需要 root。
+
+详细说明见[预制 rootfs](../prebuilt-rootfs.md)。
+
+## 手动配置
+
+本章剩余部分介绍如何手动准备 rootfs 和运行环境。
 
 ## PRoot — 下载并导入 Arch rootfs
 
