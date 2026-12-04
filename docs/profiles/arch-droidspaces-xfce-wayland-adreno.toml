@@ -1,0 +1,27 @@
+# Sample only: replace id/container/user with your device values.
+#
+# XFCE does not provide a complete Wayland session yet. This profile uses
+# `startxfce4 --wayland`, which runs xfce4-session inside labwc. Xfwm4 itself
+# remains X11-only.
+id = "arch-droidspaces-xfce-wayland-adreno"
+name = "Arch DroidSpaces XFCE Wayland (Adreno)"
+runtime = "droidspaces"
+container = "Arch"
+user = "beauty"
+
+[display]
+type = "wayland"
+
+[launch]
+argv = ["/usr/bin/env", "XDG_RUNTIME_DIR=/tmp/trierarch-wayland-user", "WAYLAND_DISPLAY=wayland-trierarch", "XDG_SESSION_TYPE=wayland", "GALLIUM_DRIVER=freedreno", "MESA_LOADER_DRIVER_OVERRIDE=kgsl", "/usr/bin/startxfce4", "--wayland"]
+
+[graphics]
+renderer = "adreno"
+buffer = "dmabuf"
+qt_quick_backend = "auto"
+
+[audio]
+backend = "pipewire"
+
+[compat]
+udev_monitor = "auto"

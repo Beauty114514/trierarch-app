@@ -52,7 +52,14 @@ Aquamarine 版本。
 
 ## XFCE
 
-使用[第四章](04-hardware-acceleration.md)的普通 X11 配置。
+XFCE 目前还没有完整的 Wayland 会话。最接近的方式是
+`startxfce4 --wayland`，即让 xfce4-session 跑在 labwc 里；xfwm4 本身仍然只支持 X11。
+
+使用样例 profile：
+
+- [`arch-droidspaces-xfce-wayland-adreno.toml`](../../profiles/arch-droidspaces-xfce-wayland-adreno.toml)
+
+传统 X11 会话仍然使用[第四章](04-hardware-acceleration.md)的配置。
 
 ## 说明
 

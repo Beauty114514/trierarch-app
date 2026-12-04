@@ -55,7 +55,16 @@ Use the sample profile:
 
 ## XFCE
 
-Use the normal X11 setup from [Chapter 4](04-hardware-acceleration.md).
+XFCE has no complete Wayland session yet. The closest supported setup is
+`startxfce4 --wayland`, which runs xfce4-session inside labwc; Xfwm4 itself is
+X11-only.
+
+Use the sample profile:
+
+- [`arch-droidspaces-xfce-wayland-adreno.toml`](../../profiles/arch-droidspaces-xfce-wayland-adreno.toml)
+
+For the traditional X11 session, use the setup from
+[Chapter 4](04-hardware-acceleration.md).
 
 ## Notes
 
