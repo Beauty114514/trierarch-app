@@ -14,7 +14,7 @@ Trierarch 仍处于早期阶段。下面的分层是当前设计意图；部分�
 flowchart TB
     subgraph Android["Android App 进程"]
         UI["TerminalView / WaylandSurfaceView / LorieView"]
-        RC["RuntimeController + RuntimeControlServer"]
+        RC["Core + SessionService<br/>RuntimeControlServer"]
         VM["DefaultTerminalViewModel"]
         PTY["NativePtySession (JNI)"]
         WH["wayland-host<br/>Wayland server + Vulkan/EGL presenter"]
@@ -73,19 +73,23 @@ flowchart TB
 
 ### Profile 和 runtime 控制
 
-Profile 是 `files/config/profiles/` 下的 TOML 文件。`RuntimeController` 负责加载
-和校验 profile、决定是否需要显示 host，并启动 `NativePtySession`。
+Profile 是 `files/config/profiles/` 下的 TOML 文件。`Core` 是 GUI 和 CLI 的唯一
+入口；`ProfileService` 负责读取和校验文档，没有索引或数据库。
 
-`RuntimeControlServer` 把同样的操作暴露给内置 `trierarch` CLI：
+`SessionService` 持有会话表并负责生命周期：校验 profile、拒绝冲突、启动 host
+服务和 `NativePtySession`、收尾 runtime。一个 rootfs 或容器最多承载一个会话；
+X11 和 Wayland 是宿主单例，每种显示类型同一时刻只有一个会话。DroidSpaces 还要
+记录容器是 Trierarch 启动的，还是附着前就已存在。
+
+`RuntimeControlServer` 通过私有本地 socket 把会话命令暴露给内置 `trierarch` CLI：
 
 ```text
 trierarch run ID
+trierarch open ID
 trierarch stop [ID]
 trierarch status [ID]
+trierarch logs ID
 ```
-
-Controller 会记录哪些会话正在运行，以及 DroidSpaces 容器是 Trierarch 启动的还是
-在附着前就已经存在。
 
 ### Native PTY
 
@@ -160,14 +164,14 @@ backend = "pipewire"
 ```mermaid
 sequenceDiagram
     participant U as 用户 / CLI
-    participant C as RuntimeController
+    participant C as SessionService
     participant H as Host 服务
     participant N as Native PTY
     participant R as Guest runtime
     participant D as 显示 host
 
     U->>C: run profile
-    C->>C: 解析并校验 profile
+    C->>C: 解析、校验 profile，检查冲突
     C->>H: 按需启动 Wayland / VirGL / PipeWire
     C->>N: 打开 NativePtySession
     N->>R: 启动或进入 PRoot / chroot / DroidSpaces
@@ -262,8 +266,8 @@ buffer，但没有向 host 暴露可用的 acquire fence。这是同步限制，
 
 ---
 
-最后核对：`trierarch-app` `506bbf0`、`trierarch-packages` `44ea463`
-（2026-11-08）。
+最后核对：`trierarch-app` `55ef857`、`trierarch-packages` `a0015e4`
+（2026-12-07）。
 
 - Trierarch 仍是一个持续开发中的运行环境，图形/显示路径会因设备而异；
 - chroot 和 DroidSpaces 需要 root；

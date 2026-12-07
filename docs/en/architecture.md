@@ -15,7 +15,7 @@ intended design; some display and GPU paths are still changing.
 flowchart TB
     subgraph Android["Android app process"]
         UI["TerminalView / WaylandSurfaceView / LorieView"]
-        RC["RuntimeController + RuntimeControlServer"]
+        RC["Core + SessionService<br/>RuntimeControlServer"]
         VM["DefaultTerminalViewModel"]
         PTY["NativePtySession (JNI)"]
         WH["wayland-host<br/>Wayland server + Vulkan/EGL presenter"]
@@ -77,21 +77,27 @@ input adapter. The IME bridge is only used on the Wayland desktop path.
 
 ### Profile and runtime control
 
-Profiles are TOML files under `files/config/profiles/`. `RuntimeController`
-loads a profile, validates it, decides whether a display host is needed, and
-starts a `NativePtySession`.
+Profiles are TOML files under `files/config/profiles/`. `Core` is the single
+entry point for both frontends; `ProfileService` reads and validates documents
+without an index or database.
 
-`RuntimeControlServer` exposes the same operations to the bundled
-`trierarch` CLI:
+`SessionService` owns the session table and lifecycle: it validates the
+profile, rejects conflicts, starts host services and the `NativePtySession`,
+and tears the runtime down. A rootfs or container backs at most one session,
+and X11 and Wayland are host-side singletons: one session per display type.
+For DroidSpaces it also records whether the container was started by Trierarch
+or was already running before it attached.
+
+`RuntimeControlServer` exposes the session commands to the bundled `trierarch`
+CLI over a private local socket:
 
 ```text
 trierarch run ID
+trierarch open ID
 trierarch stop [ID]
 trierarch status [ID]
+trierarch logs ID
 ```
-
-The controller tracks which sessions are running and whether a DroidSpaces
-container was started by Trierarch or was already running before it attached.
 
 ### Native PTY
 
@@ -177,14 +183,14 @@ backend = "pipewire"
 ```mermaid
 sequenceDiagram
     participant U as User / CLI
-    participant C as RuntimeController
+    participant C as SessionService
     participant H as Host services
     participant N as Native PTY
     participant R as Guest runtime
     participant D as Display host
 
     U->>C: run profile
-    C->>C: parse and validate profile
+    C->>C: parse, validate, check conflicts
     C->>H: start Wayland / VirGL / PipeWire as needed
     C->>N: open NativePtySession
     N->>R: start or enter PRoot / chroot / DroidSpaces
@@ -289,8 +295,8 @@ input problem; see [compatibility](matrices.md) and
 
 ---
 
-Last verified against `trierarch-app` `506bbf0` and `trierarch-packages`
-`44ea463` (2026-11-08).
+Last verified against `trierarch-app` `55ef857` and `trierarch-packages`
+`a0015e4` (2026-12-07).
 
 - Trierarch is a work-in-progress runtime; graphics/display behavior varies by
   device;
