@@ -5,6 +5,7 @@ import android.view.SurfaceHolder
 import android.view.SurfaceView
 import android.view.MotionEvent
 import android.view.KeyEvent
+import android.os.Build
 import android.os.SystemClock
 import android.graphics.PixelFormat
 import android.util.Log
@@ -62,6 +63,11 @@ class WaylandSurfaceView(
         setBackgroundColor(android.graphics.Color.TRANSPARENT)
         isFocusable = true
         isFocusableInTouchMode = true
+        // Focusing this transparent SurfaceView must not draw Android's
+        // default focus highlight over the guest compositor.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            defaultFocusHighlightEnabled = false
+        }
     }
 
     override fun surfaceCreated(holder: SurfaceHolder) {
