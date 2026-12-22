@@ -151,6 +151,20 @@ VirGL 类图形和长期稳定的桌面，但它不是这个项目存在的理�
 哪些仍有限制，见[兼容性矩阵](docs/zh-CN/matrices.md)；以矩阵为准，不要简单假定
 某个桌面一定能用或一定不能用。
 
+### 32 位（armeabi-v7a）设备
+
+`armeabi-v7a` 构建是实验性的，只支持软件渲染：
+
+- `trierarch setup` 安装上游 Arch Linux ARM armv7 rootfs，每个运行环境只生成一个
+  终端配置，没有 Plasma 或 Hyprland 配置。使用 pacman 前先运行
+  `pacman-key --init && pacman-key --populate archlinuxarm`。
+  [这个 sway 配置](docs/profiles/arch-proot-sway-armv7.toml)可启动 Wayland 会话
+- X11 和 Wayland host 需要 Android 8.0（API 26）或更新版本；
+- 没有 AdrenoTools、Turnip 和 Zink
+- rootfs 是按 SHA-256 固定的 Arch Linux ARM `latest` 包。上游替换后 setup 会失败，
+  需要更新 Trierarch 或使用 `trierarch import`
+- 在 Galaxy S9（Android 10）上测试过。
+
 ## 输入、音频和存储
 
 - 触摸、物理键盘、鼠标和虚拟键盘输入；

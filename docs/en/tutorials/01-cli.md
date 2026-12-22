@@ -46,7 +46,7 @@ at most 64 characters.
 
 ## Import and remove a PRoot rootfs
 
-A PRoot rootfs is imported from an `.tar.xz` archive:
+A PRoot rootfs is imported from a `.tar.xz` or `.tar.gz` archive:
 
 ```sh
 trierarch import ~/arch-rootfs.tar.xz --name arch

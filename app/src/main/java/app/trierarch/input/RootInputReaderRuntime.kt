@@ -1,11 +1,11 @@
 package app.trierarch.input
 
 import android.content.Context
+import app.trierarch.platform.DeviceAbi
 import java.io.File
 
 /** Installs the root-only physical keyboard reader packaged in the APK. */
 object RootInputReaderRuntime {
-    private const val assetPath = "input-reader/arm64-v8a/trierarch-input-reader"
     private const val fileName = "trierarch-input-reader"
 
     fun executable(context: Context): File {
@@ -15,6 +15,7 @@ object RootInputReaderRuntime {
         }
         val destination = File(directory, fileName)
         val temporary = File(directory, ".$fileName.${System.nanoTime()}.tmp")
+        val assetPath = DeviceAbi.assetPath(context, "input-reader", fileName)
         context.assets.open(assetPath).use { input ->
             temporary.outputStream().use(input::copyTo)
         }

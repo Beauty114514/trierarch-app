@@ -54,8 +54,8 @@ To apply profile edits, stop it and run it again.
 ## Sample profiles
 
 The samples are starting points, not device-independent defaults. All use
-Wayland and the Adreno-oriented path; change `id`, paths, container names, and
-users for your device.
+Wayland and, except the armv7 sample, the Adreno-oriented path; change `id`,
+paths, container names, and users for your device.
 
 | Sample | Runtime | Desktop | Notes |
 | --- | --- | --- | --- |
@@ -64,6 +64,7 @@ users for your device.
 | [Arch DroidSpaces Plasma](../../profiles/arch-droidspaces-plasma-wayland-adreno.toml) | DroidSpaces | KDE Plasma | Adreno, existing container |
 | [Arch DroidSpaces Hyprland](../../profiles/arch-droidspaces-hyprland-wayland-adreno.toml) | DroidSpaces | Hyprland | Adreno, existing container |
 | [Kali chroot Plasma](../../profiles/kali-chroot-plasma-wayland-adreno.toml) | chroot | KDE Plasma | Adreno, chroot rootfs |
+| [Arch PRoot sway (armv7)](../../profiles/arch-proot-sway-armv7.toml) | PRoot | sway | 32-bit, software rendering |
 
 From a local checkout, the same files are under:
 

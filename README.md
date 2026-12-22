@@ -175,6 +175,21 @@ combinations are listed in the
 [compatibility matrix](docs/en/matrices.md); treat the matrix as the source of
 truth rather than assuming every desktop works or fails.
 
+### 32-bit (armeabi-v7a) devices
+
+An `armeabi-v7a` build is experimental and software-rendered:
+
+- `trierarch setup` installs the stock Arch Linux ARM armv7 rootfs and creates
+  one terminal profile per runtime, with no Plasma or Hyprland profiles. Run
+  `pacman-key --init && pacman-key --populate archlinuxarm` before using pacman.
+  [This sway profile](docs/profiles/arch-proot-sway-armv7.toml) starts a
+  Wayland session
+- the X11 and Wayland hosts need Android 8.0 (API 26) or newer;
+- no AdrenoTools, Turnip or Zink
+- the rootfs is Arch Linux ARM's `latest` tarball pinned by SHA-256. Setup
+  fails when upstream replaces it; update Trierarch or use `trierarch import`
+- tested on a Galaxy S9 (Android 10).
+
 ## Input, audio and storage
 
 - Touch, physical keyboard, mouse and virtual keyboard input;

@@ -46,7 +46,7 @@ Profile ID 只能用小写字母、数字和 `-`，以字母开头，最长 64 �
 
 ## 导入和删除 PRoot rootfs
 
-PRoot rootfs 从 `.tar.xz` 归档导入：
+PRoot rootfs 从 `.tar.xz` 或 `.tar.gz` 归档导入：
 
 ```sh
 trierarch import ~/arch-rootfs.tar.xz --name arch

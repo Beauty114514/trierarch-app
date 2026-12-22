@@ -33,7 +33,7 @@
             android:process=":x11" />
         <provider
             android:name=".storage.TrierarchDocumentsProvider"
-            android:authorities="app.trierarch.documents"
+            android:authorities="${applicationId}.documents"
             android:exported="true"
             android:grantUriPermissions="true"
             android:permission="android.permission.MANAGE_DOCUMENTS">
