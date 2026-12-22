@@ -1,0 +1,24 @@
+# 32-bit sway sample w/ software rendering. Tested on a Galaxy S9 (Android 10).
+# Guest packages: sway foot (plus fonts).
+id = "arch-proot-sway-armv7"
+name = "Arch PRoot sway (armv7, software)"
+runtime = "proot"
+rootfs = "/data/user/0/app.trierarch/files/rootfs/arch"
+shell = "/bin/bash"
+
+[display]
+type = "wayland"
+desktop_scale = 100
+
+[launch]
+argv = ["sh", "-lc", "export WLR_BACKENDS=wayland WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1 LIBGL_ALWAYS_SOFTWARE=1 XDG_CURRENT_DESKTOP=sway XDG_SESSION_DESKTOP=sway; exec dbus-run-session -- sway >/tmp/trierarch-sway.log 2>&1"]
+
+[graphics]
+renderer = "llvmpipe"
+buffer = "shm"
+
+[audio]
+backend = "pipewire"
+
+[compat]
+udev_monitor = "auto"

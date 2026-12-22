@@ -51,8 +51,8 @@ trierarch open arch-demo
 
 ## 样例 profile
 
-样例只是起点，不是跨设备默认值。全部使用 Wayland 和 Adreno 路径；请修改 `id`、
-路径、容器名和用户。
+样例只是起点，不是跨设备默认值。全部使用 Wayland，除 armv7 样例外都使用 Adreno
+路径；请修改 `id`、路径、容器名和用户。
 
 | 样例 | 运行环境 | 桌面 | 说明 |
 | --- | --- | --- | --- |
@@ -61,6 +61,7 @@ trierarch open arch-demo
 | [Arch DroidSpaces Plasma](../../profiles/arch-droidspaces-plasma-wayland-adreno.toml) | DroidSpaces | KDE Plasma | Adreno，已有容器 |
 | [Arch DroidSpaces Hyprland](../../profiles/arch-droidspaces-hyprland-wayland-adreno.toml) | DroidSpaces | Hyprland | Adreno，已有容器 |
 | [Kali chroot Plasma](../../profiles/kali-chroot-plasma-wayland-adreno.toml) | chroot | KDE Plasma | Adreno，chroot rootfs |
+| [Arch PRoot sway (armv7)](../../profiles/arch-proot-sway-armv7.toml) | PRoot | sway | 32 位，软件渲染 |
 
 本地仓库中同样位于：
 
