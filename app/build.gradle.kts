@@ -389,6 +389,7 @@ android {
 
     defaultConfig {
         applicationId = "app.trierarch"
+        providers.gradleProperty("trierarch.appIdSuffix").orNull?.let { applicationIdSuffix = it }
         minSdk = 24
         targetSdk = 28
         versionCode = 12
