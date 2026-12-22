@@ -2,6 +2,7 @@ package app.trierarch.wayland
 
 import android.content.Context
 import android.util.Log
+import app.trierarch.platform.DeviceAbi
 import java.io.File
 import java.io.FileOutputStream
 
@@ -30,6 +31,11 @@ object VulkanRuntime {
         synchronized(lock) {
             if (attempted) return enabled
             attempted = true
+            // AdrenoTools and Turnip are arm64-only.
+            if (DeviceAbi.android(context) != DeviceAbi.ARM64) {
+                Log.i(TAG, "Vulkan runtime not supported on ${DeviceAbi.android(context)}")
+                return false
+            }
             val nativeDir = File(context.applicationInfo.nativeLibraryDir)
             val adrenotools = File(nativeDir, "libadrenotools.so")
             val driverDir = File(context.filesDir, "vulkan/driver")

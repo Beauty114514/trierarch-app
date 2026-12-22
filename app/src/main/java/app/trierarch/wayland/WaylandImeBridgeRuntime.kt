@@ -1,26 +1,26 @@
 package app.trierarch.wayland
 
 import android.content.Context
+import app.trierarch.platform.DeviceAbi
 import java.io.File
 
 /** Installs the guest-only IME bridge next to the app-owned Wayland runtime. */
 object WaylandImeBridgeRuntime {
-    private const val assetPath = "wayland-ime/arm64-v8a/trierarch-wayland-ime-bridge"
+    private const val assetRoot = "wayland-ime"
     private const val fileName = "trierarch-wayland-ime-bridge"
-    private const val supervisorAssetPath = "wayland-session/arm64-v8a/trierarch-session-supervisor"
+    private const val supervisorAssetRoot = "wayland-session"
     private const val supervisorFileName = "trierarch-session-supervisor"
-    private const val droidspacesSupervisorAssetPath =
-        "droidspaces-session/arm64-v8a/trierarch-droidspaces-supervisor"
+    private const val droidspacesSupervisorAssetRoot = "droidspaces-session"
     private const val droidspacesSupervisorFileName = "trierarch-droidspaces-supervisor"
-    private const val dmabufDeviceReportAssetPath = "wayland-dmabuf/arm64-v8a/trierarch-dmabuf-device-report"
+    private const val dmabufDeviceReportAssetRoot = "wayland-dmabuf"
     private const val dmabufDeviceReportFileName = "trierarch-dmabuf-device-report"
 
     fun executable(context: Context): File {
         val directory = File(context.filesDir, "wayland/runtime/ime")
         prepareDirectory(directory)
-        val destination = install(context, directory, assetPath, fileName)
-        install(context, directory, supervisorAssetPath, supervisorFileName)
-        install(context, directory, dmabufDeviceReportAssetPath, dmabufDeviceReportFileName)
+        val destination = install(context, directory, assetRoot, fileName)
+        install(context, directory, supervisorAssetRoot, supervisorFileName)
+        install(context, directory, dmabufDeviceReportAssetRoot, dmabufDeviceReportFileName)
         return destination
     }
 
@@ -31,7 +31,7 @@ object WaylandImeBridgeRuntime {
         return install(
             context,
             directory,
-            droidspacesSupervisorAssetPath,
+            droidspacesSupervisorAssetRoot,
             droidspacesSupervisorFileName,
         )
     }
@@ -40,7 +40,7 @@ object WaylandImeBridgeRuntime {
     fun supervisor(context: Context): File {
         val directory = File(context.filesDir, "wayland/runtime/ime")
         prepareDirectory(directory)
-        return install(context, directory, supervisorAssetPath, supervisorFileName)
+        return install(context, directory, supervisorAssetRoot, supervisorFileName)
     }
 
     private fun prepareDirectory(directory: File) {
@@ -55,7 +55,8 @@ object WaylandImeBridgeRuntime {
         check(directory.setExecutable(true, false)) { "Unable to make Wayland IME runtime traversable" }
     }
 
-    private fun install(context: Context, directory: File, assetPath: String, fileName: String): File {
+    private fun install(context: Context, directory: File, assetRoot: String, fileName: String): File {
+        val assetPath = DeviceAbi.assetPath(context, assetRoot, fileName)
         val destination = File(directory, fileName)
         // This guest executable changes independently of the Android app's
         // Kotlin classes. Always replace a previous APK asset atomically so an

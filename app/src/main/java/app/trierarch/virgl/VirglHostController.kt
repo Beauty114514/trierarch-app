@@ -2,6 +2,7 @@ package app.trierarch.virgl
 
 import android.content.Context
 import app.trierarch.nativebridge.NativePtyBridge
+import app.trierarch.platform.DeviceAbi
 import java.io.File
 import java.io.FileOutputStream
 
@@ -13,7 +14,7 @@ import java.io.FileOutputStream
  * the platform linker after this class has copied its libraries beside it.
  */
 object VirglHostController {
-    private const val ASSET_ROOT = "virgl/arm64-v8a"
+    private const val ASSET_BASE = "virgl"
     private val angleLibraries = listOf(
         "libEGL_angle.so",
         "libGLESv1_CM_angle.so",
@@ -40,12 +41,13 @@ object VirglHostController {
     fun stop() = NativePtyBridge.stopVirglHost()
 
     private fun extractPayload(context: Context, payload: File) {
-        copyAsset(context, "$ASSET_ROOT/virgl_test_server_android", File(payload, "bin/virgl_test_server_android"))
-        copyAsset(context, "$ASSET_ROOT/virgl_render_server", File(payload, "bin/virgl_render_server"))
-        copyAsset(context, "$ASSET_ROOT/libvirglrenderer.so", File(payload, "lib/libvirglrenderer.so"))
-        copyAsset(context, "$ASSET_ROOT/libepoxy.so", File(payload, "lib/libepoxy.so"))
+        val assetRoot = DeviceAbi.assetPath(context, ASSET_BASE)
+        copyAsset(context, "$assetRoot/virgl_test_server_android", File(payload, "bin/virgl_test_server_android"))
+        copyAsset(context, "$assetRoot/virgl_render_server", File(payload, "bin/virgl_render_server"))
+        copyAsset(context, "$assetRoot/libvirglrenderer.so", File(payload, "lib/libvirglrenderer.so"))
+        copyAsset(context, "$assetRoot/libepoxy.so", File(payload, "lib/libepoxy.so"))
         angleLibraries.forEach { library ->
-            copyAsset(context, "$ASSET_ROOT/angle/vulkan/$library", File(payload, "angle/vulkan/$library"))
+            copyAsset(context, "$assetRoot/angle/vulkan/$library", File(payload, "angle/vulkan/$library"))
         }
     }
 

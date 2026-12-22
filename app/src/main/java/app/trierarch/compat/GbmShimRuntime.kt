@@ -2,11 +2,11 @@ package app.trierarch.compat
 
 import android.content.Context
 import android.system.Os
+import app.trierarch.platform.DeviceAbi
 import java.io.File
 
 /** Extracts the guest-glibc GBM token shim from the APK.  It is not an Android JNI library. */
 object GbmShimRuntime {
-    private const val ASSET_PATH = "gbm-shim/arm64-v8a/libgbm-shim.so"
     private const val FILE_NAME = "libgbm-shim.so"
 
     /**
@@ -20,7 +20,7 @@ object GbmShimRuntime {
         }
         val destination = File(waylandRuntimeDirectory, FILE_NAME)
         val temporary = File(waylandRuntimeDirectory, ".$FILE_NAME.${System.nanoTime()}.tmp")
-        context.assets.open(ASSET_PATH).use { input ->
+        context.assets.open(DeviceAbi.assetPath(context, "gbm-shim", FILE_NAME)).use { input ->
             temporary.outputStream().use(input::copyTo)
         }
         check(temporary.renameTo(destination)) { "Unable to install GBM shim" }
